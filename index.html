@@ -52,7 +52,6 @@
       <p class="note">BITRE national workbook, T4. Remoteness refers to patients’ residence. Other or unknown residence is excluded from this comparison.</p>
     </section>
 
-
     <section id="road-users" aria-labelledby="road-title">
       <p class="eyebrow">Road user groups · 2021</p>
       <h2 id="road-title">Which road-user groups recorded the highest hospitalisation counts?</h2>
@@ -71,24 +70,27 @@
       <p class="note">BITRE state and territory workbook, T2. Some categories contain unpublished values (n.p.). Their totals represent published values only.</p>
     </section>
 
-
     <section id="age" aria-labelledby="age-title">
       <p class="eyebrow">Age groups · 2021</p>
       <h2 id="age-title">How did the age distribution differ by state or territory?</h2>
       <p class="finding">People aged 40–64 had the largest published share in all eight jurisdictions.</p>
       <div class="filters" role="group" aria-label="Age group filters">
-      <div class="filter-field">
-        <label for="q4-state-filter">State or territory:</label>
-        <select id="q4-state-filter"><option value="all">All states and territories</option></select>
+        <div class="filter-field">
+          <label for="q4-state-filter">State or territory:</label>
+          <select id="q4-state-filter">
+            <option value="all">All states and territories</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="q4-age-filter">Age group:</label>
+          <select id="q4-age-filter">
+            <option value="all">All age groups</option>
+          </select>
+        </div>
+        <button type="button" id="q4-apply">Apply Filter</button>
+        <button type="button" id="q4-reset">Reset</button>
       </div>
-      <div class="filter-field">
-        <label for="q4-age-filter">Age group:</label>
-        <select id="q4-age-filter"><option value="all">All age groups</option></select>
-          </div>
-            <button type="button" id="q4-apply">Apply Filter</button>
-            <button type="button" id="q4-reset">Reset</button>
-          </div>
-          <div class="chart matrix" tabindex="0" role="region" aria-label="Age group shares heatmap"></div>
+      <div class="chart matrix" tabindex="0" role="region" aria-label="Age group shares heatmap"></div>
       <p class="note">BITRE state and territory workbook, T4. Age bands span different numbers of years.</p>
     </section>
 
@@ -96,7 +98,16 @@
       <p class="eyebrow">Hospital bed days · 2021</p>
       <h2 id="bed-title">Which jurisdictions recorded the most bed days per hospitalisation?</h2>
       <p class="finding">Western Australia ranked highest at 6.25 days per hospitalisation, followed by NSW at 6.12.</p>
-      <div class="chart" aria-label="Average bed days per hospitalisation bar chart"></div>
+      <div class="toggle" role="group" aria-label="Filter by national average">
+        <button type="button" data-bed-filter="all" aria-pressed="true" aria-controls="q5-chart">
+          All states and territories
+        </button>
+        <button type="button" data-bed-filter="above" aria-pressed="false" aria-controls="q5-chart">
+          Above national average
+        </button>
+      </div>
+      <p class="note" data-national-average></p>
+      <div class="chart" id="q5-chart" aria-label="Average bed days per hospitalisation bar chart"></div>
       <p class="note">BITRE state and territory workbook, raw A–F. Average = total bed days ÷ total hospitalisations. Both totals exclude cases involving death in hospital within 30 days.</p>
     </section>
   </main>

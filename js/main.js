@@ -587,17 +587,38 @@ async function start() {
     ages.map(row => [row.state, row.group, displayShare(row.share)])
   );
 
-  // Q5: Average bed days per hospitalisation, highest first
-  mountChart(bedDays, container => drawBars(container, beds, {
-    left: 48,
-    category: "State or territory",
-    unit: "Average bed days per hospitalisation (days)",
-    value: row => row.average,
-    tick: d3.format("~g"),
-    format: decimal,
-    describe: row =>
-      `${row.name} · ${decimal(row.average)} days per hospitalisation · ` +
-      `${count(row.days)} bed days / ${count(row.cases)} hospitalisations`
+  // Q5: average bed days across all hospitalisations in the eight jurisdictions
+  const nationalAverage = d3.sum(beds, row => row.days) / d3.sum(beds, row => row.cases);
+  const aboveNationalAverage = beds.filter(row => row.average > nationalAverage);
+  let visibleBeds = beds;
+
+  bedDays.querySelector("[data-national-average]").textContent =
+    `The national average was ${decimal(nationalAverage)} days per hospitalisation.`;
+
+  const renderBeds = mountChart(bedDays, container => {
+    if (visibleBeds.length === 0) {
+      container.textContent = "No states or territories are above the national average.";
+      return;
+    }
+
+    drawBars(container, visibleBeds, {
+      left: 48,
+      category: "State or territory",
+      unit: "Average bed days per hospitalisation (days)",
+      value: row => row.average,
+      tick: d3.format("~g"),
+      format: decimal,
+      describe: row =>
+        `${row.name} · ${decimal(row.average)} days per hospitalisation · ` +
+        `${count(row.days)} bed days / ${count(row.cases)} hospitalisations`
+    });
+  });
+
+  const bedFilterButtons = bedDays.querySelectorAll("button[data-bed-filter]");
+  bedFilterButtons.forEach(button => button.addEventListener("click", () => {
+    visibleBeds = button.dataset.bedFilter === "above" ? aboveNationalAverage : beds;
+    bedFilterButtons.forEach(item => item.setAttribute("aria-pressed", item === button));
+    renderBeds();
   }));
 
   addDataTable(
